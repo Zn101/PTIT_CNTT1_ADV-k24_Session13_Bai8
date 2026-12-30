@@ -215,6 +215,60 @@ describe('Booking API', () => {
     assert.equal(created.body.createdCount, 3);
   });
 
+  it('detects partial conflicts on later weeks when creating a recurring booking', async () => {
+    // Single booking occupies week 2 (2027-03-29)
+    const single = await api('/api/bookings', {
+      method: 'POST',
+      body: JSON.stringify({
+        roomId: 1,
+        owner: 'Minh',
+        title: 'Họp nhóm Minh',
+        date: '2027-03-29',
+        startTime: '09:00',
+        endTime: '10:00',
+      }),
+    });
+    assert.equal(single.status, 201);
+
+    // Recurring booking starting 2027-03-22 (week 1 free, week 2 conflicts, week 3 free)
+    const partial = await api('/api/bookings', {
+      method: 'POST',
+      body: JSON.stringify({
+        roomId: 1,
+        owner: 'Hà',
+        title: 'Họp tuần Hà',
+        date: '2027-03-22',
+        startTime: '09:00',
+        endTime: '10:00',
+        repeatWeekly: true,
+        weeks: 3,
+      }),
+    });
+    assert.equal(partial.status, 409);
+    assert.equal(partial.body.partialConflict, true);
+    assert.deepEqual(partial.body.conflictDates, ['2027-03-29']);
+    assert.deepEqual(partial.body.availableDates, ['2027-03-22', '2027-04-05']);
+
+    // With skipConflicts: true -> only creates the non-conflicting weeks
+    const skipped = await api('/api/bookings', {
+      method: 'POST',
+      body: JSON.stringify({
+        roomId: 1,
+        owner: 'Hà',
+        title: 'Họp tuần Hà',
+        date: '2027-03-22',
+        startTime: '09:00',
+        endTime: '10:00',
+        repeatWeekly: true,
+        weeks: 3,
+        skipConflicts: true,
+      }),
+    });
+    assert.equal(skipped.status, 201);
+    assert.equal(skipped.body.createdCount, 2);
+    assert.deepEqual(skipped.body.dates, ['2027-03-22', '2027-04-05']);
+  });
+
   it('cancels a booking by status and frees the slot for re-booking', async () => {
     const createRes = await api('/api/bookings', {
       method: 'POST',
