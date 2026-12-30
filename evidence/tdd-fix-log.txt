@@ -1,0 +1,16 @@
+=== 1. Chạy npm test sau khi thêm test (TRƯỢT TRƯỚC KHI SỬA) ===
+✖ detects partial conflicts on later weeks when creating a recurring booking (27.0064ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  201 !== 409
+ℹ tests 28 | pass 27 | fail 1
+
+=== 2. Chạy npm test sau khi sửa server/index.js dòng 156 (XANH TOÀN BỘ) ===
+✔ Booking API (1294.6163ms)
+✔ date helpers (31.4264ms)
+✔ Booking API safety (723.1768ms)
+ℹ tests 28 | pass 28 | fail 0
+
+=== 3. Git commits ===
+72b78a6 fix: check conflict against candidateDate in weekly recurring bookings
+2b5a39a test: add regression test for recurring booking partial conflict on later weeks
+5787a3c chore: starting point

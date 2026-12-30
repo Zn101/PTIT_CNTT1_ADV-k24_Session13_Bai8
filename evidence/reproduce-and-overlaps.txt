@@ -1,0 +1,26 @@
+=== 1. Baseline npm test ===
+ℹ tests 27 | pass 27 | fail 0 (dù lỗi vẫn tồn tại)
+
+=== 2. Tái hiện đúng 2 bước trong docs/incident.md ===
+Step 1 (Minh single 2027-03-29): 201 {"ok":true}
+Step 2 (Ha recurring from 2027-03-22, 3 weeks): 201 {"ok":true,"createdCount":3,"seriesId":"5c5bdfb2-99a7-452d-8ce3-f63c2f050018","dates":["2027-03-22","2027-03-29","2027-04-05"]}
+
+=== 3. node scripts/find-overlaps.js (TRƯỚC KHI SỬA) ===
+┌─────────┬─────────┬──────────┬────────┬──────────────┬───────────────┬───────────────┐
+│ (index) │ firstId │ secondId │ roomId │ date         │ firstSlot     │ secondSlot    │
+├─────────┼─────────┼──────────┼────────┼──────────────┼───────────────┼───────────────┤
+│ 0       │ 4       │ 6        │ 1      │ '2027-03-29' │ '09:00-10:00' │ '09:00-10:00' │
+└─────────┴─────────┴──────────┴────────┴──────────────┴───────────────┴───────────────┘
+1 overlapping pair(s)
+
+=== 4. Thử đổi thứ tự (lịch lặp trước, lịch lẻ sau) ===
+Reversed Step 1 (Ha recurring from 2027-03-22): 201 {"ok":true,"createdCount":3,"seriesId":"f2188dfd-268d-4edb-b6bc-ab4352763c7d","dates":["2027-03-22","2027-03-29","2027-04-05"]}
+Reversed Step 2 (Minh single 2027-03-29): 409 {"error":"Phòng đã có người đặt trong giờ này"}
+
+=== 5. node scripts/find-overlaps.js (SAU KHI SỬA) ===
+┌─────────┬─────────┬──────────┬────────┬──────────────┬───────────────┬───────────────┐
+│ (index) │ firstId │ secondId │ roomId │ date         │ firstSlot     │ secondSlot    │
+├─────────┼─────────┼──────────┼────────┼──────────────┼───────────────┼───────────────┤
+│ 0       │ 4       │ 6        │ 1      │ '2027-03-29' │ '09:00-10:00' │ '09:00-10:00' │
+└─────────┴─────────┴──────────┴────────┴──────────────┴───────────────┴───────────────┘
+1 overlapping pair(s)
